@@ -1,0 +1,22 @@
+plugins { id 'com.android.application' }
+
+// Version comes from build.json in the repository root
+def appVersion = new groovy.json.JsonSlurper().parse(rootProject.file('../build.json')).version
+def (major, minor, patch) = appVersion.tokenize('.')*.toInteger()
+
+android {
+    namespace 'com.xyc.merger.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.xyc.merger.app'
+        minSdk 21
+        targetSdk 35
+        versionCode major * 10000 + minor * 100 + patch
+        versionName appVersion
+    }
+    buildTypes { release { minifyEnabled false } }
+}
+
+dependencies {
+    implementation files('libs/merger.jar')
+}
